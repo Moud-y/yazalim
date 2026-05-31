@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Klinik Randevu Sistemi - ClinicPro</title>
+
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <script src="assets/js/api.js"></script>
+    <script src="assets/js/auth.js"></script>
+
+    <style>
+        :root {
+            --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: #f8fafc;
+            color: #0f172a;
+            overflow-x: hidden;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            text-align: center;
+            padding: 6rem 2rem;
+            background: radial-gradient(circle at top right, rgba(37, 99, 235, 0.08) 0%, rgba(255, 255, 255, 0) 60%),
+                linear-gradient(135deg, #eff6ff 0%, #f8fafc 100%);
+            border-radius: 24px;
+            margin-bottom: 3rem;
+            box-shadow: 0 10px 30px -10px rgba(37, 99, 235, 0.05), 0 1px 3px rgba(0, 0, 0, 0.02);
+            border: 1px solid rgba(37, 99, 235, 0.05);
+            overflow: hidden;
+        }
+
+        /* Abstract glowing blobs for premium feel */
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -20%;
+            left: -10%;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(37, 99, 235, 0.1) 0%, rgba(255, 255, 255, 0) 70%);
+            filter: blur(40px);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .hero * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            line-height: 1.15;
+            background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 50%, #3b82f6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1.5rem;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: #475569;
+            max-width: 650px;
+            margin: 0 auto 2.5rem;
+            line-height: 1.8;
+            font-weight: 400;
+        }
+
+        /* Buttons and CTAs */
+        .btn-primary {
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            color: white;
+            box-shadow: 0 4px 14px 0 rgba(37, 99, 235, 0.3);
+            transition: all 0.3s ease;
+            border-radius: 12px;
+            padding: 0.875rem 2rem;
+            font-size: 1.05rem;
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px 0 rgba(37, 99, 235, 0.4);
+            background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
+        }
+
+        .btn-secondary {
+            background: #ffffff;
+            color: #2563eb;
+            border: 2px solid #2563eb;
+            transition: all 0.3s ease;
+            border-radius: 12px;
+            padding: 0.875rem 2rem;
+            font-size: 1.05rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .btn-secondary:hover {
+            background: #eff6ff;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.1);
+        }
+
+        /* Cards and Features */
+        .card {
+            background: #ffffff;
+            padding: 2.5rem 2rem;
+            border-radius: 20px;
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02), 0 10px 15px -3px rgba(0, 0, 0, 0.03);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 0;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #2563eb, #3b82f6);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 10px 10px -5px rgba(0, 0, 0, 0.02);
+            border-color: rgba(37, 99, 235, 0.15);
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        /* Custom SVG Icon Wrappers inside Cards */
+        .icon-wrapper {
+            width: 64px;
+            height: 64px;
+            background: #eff6ff;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            color: #2563eb;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover .icon-wrapper {
+            background: #2563eb;
+            color: #ffffff;
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .card h3 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 0.75rem;
+        }
+
+        .card p {
+            font-size: 0.95rem;
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        /* Stats Section */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-top: 4rem;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.01);
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(37, 99, 235, 0.1);
+            box-shadow: 0 12px 20px -8px rgba(37, 99, 235, 0.08);
+        }
+
+        .stat-card h2 {
+            font-size: 2.75rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.02em;
+        }
+
+        .stat-card p {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #475569;
+        }
+
+        .logged-in .auth-links {
+            display: none;
+        }
+
+        .logged-out .user-links {
+            display: none;
+        }
+
+        footer {
+            margin-top: 6rem;
+            padding: 3rem 2rem;
+            text-align: center;
+            color: #64748b;
+            border-top: 1px solid #e2e8f0;
+            font-size: 0.95rem;
+            background-color: #ffffff;
+            width: 100vw;
+            position: relative;
+            left: 50%;
+            right: 50%;
+            margin-left: -50vw;
+            margin-right: -50vw;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.25rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .hero {
+                padding: 4rem 1.5rem;
+            }
+
+            .btn-primary,
+            .btn-secondary {
+                width: 100%;
+                margin-left: 0 !important;
+                margin-bottom: 1rem;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+        <a href="index.html" class="navbar-brand">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="24" height="24" rx="6" fill="#2563eb" />
+                <path d="M3 12h3l3-6 3 12 3-9 2 3h4" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"
+                    stroke-linejoin="round" />
+            </svg>
+            <span>ClinicPro</span>
+        </a>
+
+        <div class="nav-links auth-links">
+            <a href="login.html">Giriş Yap</a>
+
+            <a href="register.html" class="btn" style="color:white;margin-left:1rem;">
+                Kayıt Ol
+            </a>
+        </div>
+
+        <div class="nav-links user-links">
+
+            <span id="userNameDisplay" style="margin-right:1rem;font-weight:bold;">
+            </span>
+
+            <!-- Patient Menu -->
+            <div id="patientMenu">
+
+                <a href="index.html">Ana Sayfa</a>
+
+                <a href="create-appointment.html">
+                    Randevu Al
+                </a>
+
+                <a href="appointments.html">
+                    Randevularım
+                </a>
+
+            </div>
+
+            <!-- Doctor Menu -->
+            <div id="providerMenu" style="display:none;">
+
+                <a href="doctor-dashboard.html">
+                    Doktor Paneli
+                </a>
+
+                <a href="doctor-appointments.html">
+                    Randevular
+                </a>
+
+                <a href="doctor-profile.html">
+                    Profil
+                </a>
+
+            </div>
+
+            <button id="logoutBtn" class="btn btn-danger" style="margin-left:1rem;">
+                Çıkış Yap
+            </button>
+
+        </div>
+
+    </nav>
+
+    <div class="container">
+
+        <div class="hero">
+
+            <h1>
+                ClinicPro Randevu Sistemi
+            </h1>
+
+            <p>
+                Sorunsuz çevrimiçi randevu deneyimi. Uzman doktorlarla bağlantı kurun, gerçek zamanlı
+                uygunluk durumunu görüntüleyin ve sağlık yolculuğunuzu her zaman, her yerden yönetin.
+            </p>
+
+            <div class="auth-links mt-4">
+
+                <a href="login.html" class="btn-primary">
+                    <span>Giriş Yap</span>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+                        <polyline points="10 17 15 12 10 7"></polyline>
+                        <line x1="15" y1="12" x2="3" y2="12"></line>
+                    </svg>
+                </a>
+
+                <a href="register.html" class="btn-secondary" style="margin-left:1rem;">
+                    <span>Hesap Oluştur</span>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="8.5" cy="7" r="4"></circle>
+                        <line x1="20" y1="8" x2="20" y2="14"></line>
+                        <line x1="23" y1="11" x2="17" y2="11"></line>
+                    </svg>
+                </a>
+
+            </div>
+
+            <div class="user-links mt-4">
+
+                <a href="create-appointment.html" class="btn-primary">
+                    <span>Yeni Randevu Al</span>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                        <line x1="8" y1="2" x2="8" y2="6"></line>
+                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                        <line x1="12" y1="14" x2="12" y2="18"></line>
+                        <line x1="10" y1="16" x2="14" y2="16"></line>
+                    </svg>
+                </a>
+
+                <a href="appointments.html" class="btn-secondary" style="margin-left:1rem;">
+                    <span>Randevularımı Görüntüle</span>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <polyline points="14 2 14 8 20 8"></polyline>
+                        <line x1="16" y1="13" x2="8" y2="13"></line>
+                        <line x1="16" y1="17" x2="8" y2="17"></line>
+                        <polyline points="10 9 9 9 8 9"></polyline>
+                    </svg>
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="grid">
+
+            <div class="card">
+                <div class="icon-wrapper">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                        <line x1="8" y1="2" x2="8" y2="6"></line>
+                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                        <path d="M8 14h.01"></path>
+                        <path d="M12 14h.01"></path>
+                        <path d="M16 14h.01"></path>
+                        <path d="M8 18h.01"></path>
+                        <path d="M12 18h.01"></path>
+                        <path d="M16 18h.01"></path>
+                    </svg>
+                </div>
+                <h3>Kolay Randevu</h3>
+                <p>Gerçek zamanlı uygunluk durumunu görün ve tercih ettiğiniz uzmanla birkaç tıkla anında randevu alın.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="icon-wrapper">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                        <path d="M12 8v4"></path>
+                        <path d="M12 16h.01"></path>
+                    </svg>
+                </div>
+                <h3>Güvenli Portal</h3>
+                <p>Kişisel sağlık verileriniz, bilgileriniz ve tüm tıbbi geçmişiniz gizli ve güvenli tutulur.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="icon-wrapper">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path
+                            d="M18 10.28A6 6 0 0 0 6.63 6.62 5.5 5.5 0 0 0 6 17h12A4.5 4.5 0 0 0 22 12.5a4.5 4.5 0 0 0-4-4.22z">
+                        </path>
+                    </svg>
+                </div>
+                <h3>Her Yerden Yönetin</h3>
+                <p>Randevularınızı herhangi bir cihazdan istediğiniz zaman inceleyin, iptal edin veya yeniden planlayın,
+                    7/24.</p>
+            </div>
+
+        </div>
+
+        <div class="stats-grid">
+
+            <div class="stat-card">
+                <h2>7/24</h2>
+                <p>Anında Randevu Erişimi</p>
+            </div>
+
+            <div class="stat-card">
+                <h2>100%</h2>
+                <p>Şifreli Sağlık Verileri</p>
+            </div>
+
+            <div class="stat-card">
+                <h2>Gerçek Zamanlı</h2>
+                <p>Randevu Güncellemeleri</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <footer>
+        &copy; 2026 ClinicPro. Tüm hakları saklıdır. Üstün bakım ile hastalarımızı memnun ediyoruz.
+    </footer>
+    <script>
+
+        document.addEventListener('DOMContentLoaded', () => {
+
+            const role = localStorage.getItem('user_role');
+
+            const patientMenu =
+                document.getElementById('patientMenu');
+
+            const providerMenu =
+                document.getElementById('providerMenu');
+
+            if (role === 'provider') {
+
+                patientMenu.style.display = 'none';
+
+                providerMenu.style.display = 'block';
+
+            }
+
+        });
+
+    </script>
+
+</body>
+
+</html>

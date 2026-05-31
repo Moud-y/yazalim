@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hesap Oluştur - ClinicPro</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script src="assets/js/api.js"></script>
+    <script src="assets/js/auth.js"></script>
+</head>
+<body>
+
+<div class="split-layout">
+    <!-- Left Marketing Panel -->
+    <div class="split-left">
+        <div class="marketing-container">
+            <div class="auth-logo">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="24" height="24" rx="6" fill="#2563eb"/>
+                    <path d="M3 12h3l3-6 3 12 3-9 2 3h4" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+            <h1 class="marketing-title">ClinicPro</h1>
+            <h2 class="marketing-subtitle">Çevrimiçi Klinik Randevu Sistemi</h2>
+            <p class="marketing-desc">Klinik randevularınızı kolayca ve güvenle alın ve yönetin.</p>
+            
+            <div class="feature-list">
+                <div class="feature-item">
+                    <svg class="feature-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                    Kolay Randevu Alma
+                </div>
+                <div class="feature-item">
+                    <svg class="feature-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                    Gerçek Zamanlı Uygun Saatler
+                </div>
+                <div class="feature-item">
+                    <svg class="feature-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                    Çift Rezervasyon Önleme
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right Auth Panel -->
+    <div class="split-right">
+        <div class="auth-card-inner">
+            
+            <div class="mobile-marketing">
+                <div class="auth-logo">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="24" height="24" rx="6" fill="#2563eb"/>
+                        <path d="M3 12h3l3-6 3 12 3-9 2 3h4" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <h1 class="marketing-title" style="font-size: 1.75rem;">ClinicPro</h1>
+            </div>
+
+            <div class="auth-header">
+                <div class="auth-title">Hesap oluştur</div>
+                <div class="auth-subtitle">Klinik yönetim platformumuza katılın.</div>
+            </div>
+
+            <div id="registerMessage" class="message"></div>
+
+            <form id="registerForm">
+                <div class="role-selector">
+                    <div class="role-selector-title">Ben bir...</div>
+                    <div class="role-options">
+                        <div class="role-option active" id="rolePatient">Hastayım</div>
+                        <div class="role-option" id="roleProvider">Doktorum</div>
+                    </div>
+                </div>
+
+                <div class="auth-input-group">
+                    <label class="auth-label" for="name">Ad Soyad</label>
+                    <input type="text" id="name" class="auth-input" required placeholder="Ahmet Yılmaz">
+                </div>
+
+                <div class="auth-input-group">
+                    <label class="auth-label" for="email">E-posta Adresi</label>
+                    <input type="email" id="email" class="auth-input" required placeholder="ahmet@ornek.com">
+                </div>
+
+                <div class="auth-input-group">
+                    <label class="auth-label" for="phone">Telefon Numarası</label>
+                    <input type="text" id="phone" class="auth-input" placeholder="05XXXXXXXXX">
+                </div>
+
+                <div class="auth-row">
+                    <div class="auth-input-group">
+                        <label class="auth-label" for="password">Şifre</label>
+                        <input type="password" id="password" class="auth-input" required placeholder="••••••••">
+                    </div>
+                    <div class="auth-input-group">
+                        <label class="auth-label" for="password_confirmation">Şifreyi Onayla</label>
+                        <input type="password" id="password_confirmation" class="auth-input" required placeholder="••••••••">
+                    </div>
+                </div>
+
+                <button type="submit" class="auth-btn">Hesap Oluştur</button>
+            </form>
+
+            <div class="auth-footer">
+                Zaten kayıtlı mısınız? <a href="login.html">Bunun yerine giriş yapın.</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const rolePatient = document.getElementById('rolePatient');
+        const roleProvider = document.getElementById('roleProvider');
+        
+        rolePatient.addEventListener('click', () => {
+            rolePatient.classList.add('active');
+            roleProvider.classList.remove('active');
+        });
+        
+        roleProvider.addEventListener('click', () => {
+            roleProvider.classList.add('active');
+            rolePatient.classList.remove('active');
+        });
+    });
+</script>
+</body>
+</html>

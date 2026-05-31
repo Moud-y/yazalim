@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doktor Profili - ClinicPro</title>
+
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <script src="assets/js/api.js"></script>
+    <script src="assets/js/auth.js"></script>
+    <script>
+        if (localStorage.getItem('user_role') !== 'provider') {
+            window.location.href = 'index.html';
+        }
+    </script>
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+        <a href="doctor-dashboard.html"
+            style="text-decoration:none;font-weight:800;font-size:1.25rem;color:var(--primary);">
+            🩺 ClinicPro Doctor
+        </a>
+
+        <div class="nav-links">
+
+            <a href="doctor-dashboard.html">
+                Panel
+            </a>
+
+            <a href="doctor-appointments.html">
+                Randevular
+            </a>
+
+            <a href="doctor-profile.html" style="color:var(--primary);">
+                Profil
+            </a>
+
+            <button id="logoutBtn" class="btn btn-danger" style="margin-left:1rem;">
+                Çıkış Yap
+            </button>
+
+        </div>
+
+    </nav>
+
+    <div class="container">
+
+        <div class="card">
+
+            <h1 style="margin-bottom:2rem;">
+                Doktor Profili
+            </h1>
+
+            <form>
+
+                <div class="form-group">
+                    <label>Ad Soyad</label>
+                    <input type="text" class="form-control" value="Dr. Ahmet Yılmaz">
+                </div>
+
+                <div class="form-group">
+                    <label>E-Posta</label>
+                    <input type="email" class="form-control" value="doctor@clinicpro.com">
+                </div>
+
+                <div class="form-group">
+                    <label>Telefon</label>
+                    <input type="text" class="form-control" value="0555 123 45 67">
+                </div>
+
+                <div class="form-group">
+                    <label>Uzmanlık Alanı</label>
+                    <input type="text" class="form-control" value="Cardiology">
+                </div>
+
+                <button type="submit" class="btn" style="margin-top:1rem;">
+                    Değişiklikleri Kaydet
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

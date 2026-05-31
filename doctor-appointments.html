@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doktor Randevuları - ClinicPro</title>
+
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <script src="assets/js/api.js"></script>
+    <script src="assets/js/auth.js"></script>
+    <script>
+        if (localStorage.getItem('user_role') !== 'provider') {
+            window.location.href = 'index.html';
+        }
+    </script>
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+        <a href="doctor-dashboard.html"
+            style="text-decoration:none;font-weight:800;font-size:1.25rem;color:var(--primary);">
+            🩺 ClinicPro Doctor
+        </a>
+
+        <div class="nav-links">
+
+            <a href="doctor-dashboard.html">
+                Panel
+            </a>
+
+            <a href="doctor-appointments.html" style="color:var(--primary);">
+                Randevular
+            </a>
+
+            <a href="#">
+                Profil
+            </a>
+
+            <button id="logoutBtn" class="btn btn-danger" style="margin-left:1rem;">
+                Çıkış Yap
+            </button>
+
+        </div>
+
+    </nav>
+
+    <div class="container">
+
+        <h1 style="margin-bottom:1rem;">
+            Randevu Yönetimi
+        </h1>
+
+        <p style="color:var(--text-muted);margin-bottom:2rem;">
+            Hastaların randevu taleplerini yönetin.
+        </p>
+
+        <!-- Pending -->
+
+        <div class="card" style="margin-bottom:2rem;">
+
+            <h2 style="margin-bottom:1rem;">
+                Bekleyen Talepler
+            </h2>
+
+            <div style="
+                display:flex;
+                justify-content:space-between;
+                align-items:center;
+                padding:1rem;
+                border:1px solid #eee;
+                border-radius:10px;
+                margin-bottom:1rem;
+            ">
+
+                <div>
+                    <strong>Ahmet Yılmaz</strong><br>
+                    10 Mayıs 2026 - 14:00
+                </div>
+
+                <div>
+
+                    <button class="btn">
+                        Onayla
+                    </button>
+
+                    <button class="btn btn-danger">
+                        Reddet
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Approved -->
+
+        <div class="card" style="margin-bottom:2rem;">
+
+            <h2 style="margin-bottom:1rem;">
+                Onaylanan Randevular
+            </h2>
+
+            <div style="
+                display:flex;
+                justify-content:space-between;
+                align-items:center;
+                padding:1rem;
+                border:1px solid #eee;
+                border-radius:10px;
+            ">
+
+                <div>
+                    <strong>Mehmet Kaya</strong><br>
+                    11 Mayıs 2026 - 11:30
+                </div>
+
+                <button class="btn">
+                    Tamamlandı
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- Completed -->
+
+        <div class="card">
+
+            <h2 style="margin-bottom:1rem;">
+                Tamamlanan Randevular
+            </h2>
+
+            <div style="
+                padding:1rem;
+                border:1px solid #eee;
+                border-radius:10px;
+            ">
+
+                <strong>Ayşe Demir</strong><br>
+                09 Mayıs 2026 - 09:00
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

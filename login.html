@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giriş Yap - ClinicPro</title>
+
+    <link rel="stylesheet" href="assets/css/style.css">
+<style>
+:root {
+    --primary: #2563eb;
+}
+@keyframes fadeInDown {
+    from { opacity:0; transform:translateY(-20px); }
+    to { opacity:1; transform:translateY(0); }
+}
+.hero-login {
+    padding: 4rem 2rem;
+    background: radial-gradient(circle at top right, rgba(37,99,235,0.08) 0%, rgba(255,255,255,0) 60%),
+                linear-gradient(135deg, #eff6ff 0%, #f8fafc 100%);
+    border-radius: 24px;
+    margin-bottom: 3rem;
+    box-shadow: 0 10px 30px -10px rgba(37,99,235,0.05), 0 1px 3px rgba(0,0,0,0.02);
+    animation: fadeInDown 0.6s ease both;
+}
+.auth-card-inner {
+    animation: fadeInDown 0.6s ease both;
+}
+.auth-input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
+}
+.auth-card-inner {
+    background: var(--card);
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+    animation: fadeInDown 0.6s ease both;
+}
+.auth-footer a {
+    transition: color 0.2s ease;
+}
+.auth-footer a:hover {
+    color: var(--primary);
+    text-decoration: underline;
+}
+.auth-btn:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+</style>
+
+    <script src="assets/js/api.js"></script>
+    <script src="assets/js/auth.js"></script>
+</head>
+
+<body>
+
+    <div class="split-layout">
+
+        <!-- Left Side -->
+        <div class="split-left">
+
+            <div class="marketing-container">
+
+                <div class="auth-logo">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <rect width="24" height="24" rx="6" fill="#2563eb" />
+                        <path d="M3 12h3l3-6 3 12 3-9 2 3h4" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </div>
+
+                <h1 class="marketing-title">ClinicPro</h1>
+
+                <h2 class="marketing-subtitle">
+                    Çevrimiçi Klinik Randevu Sistemi
+                </h2>
+
+                <p class="marketing-desc">
+                    Klinik randevularınızı kolayca ve güvenle alın ve yönetin.
+                </p>
+
+                <div class="feature-list">
+                    <div class="feature-item">
+                        <svg class="feature-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7">
+                            </path>
+                        </svg>
+                        Kolay Randevu Alma
+                    </div>
+                    <div class="feature-item">
+                        <svg class="feature-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7">
+                            </path>
+                        </svg>
+                        Gerçek Zamanlı Uygun Saatler
+                    </div>
+                    <div class="feature-item">
+                        <svg class="feature-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7">
+                            </path>
+                        </svg>
+                        Çift Rezervasyon Önleme
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Right Side -->
+        <div class="split-right hero-login">
+
+            <div class="auth-card-inner">
+
+                <div class="mobile-marketing">
+                    <div class="auth-logo">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <rect width="24" height="24" rx="6" fill="#2563eb" />
+                            <path d="M3 12h3l3-6 3 12 3-9 2 3h4" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </div>
+                    <h1 class="marketing-title" style="font-size:1.75rem;">
+                        ClinicPro
+                    </h1>
+                </div>
+
+                <div class="auth-header">
+
+                    <div class="auth-title">
+                        Tekrar Hoş Geldiniz
+                    </div>
+
+                    <div class="auth-subtitle">
+                        Hesabınıza giriş yapın.
+                    </div>
+
+                </div>
+
+                <div id="loginMessage" class="message"></div>
+
+                <form id="loginForm">
+
+                    <div class="auth-input-group">
+
+                        <label class="auth-label">
+                            E-posta Adresi
+                        </label>
+
+                        <input type="email" id="email" class="auth-input" placeholder="isim@örnek.com" required>
+
+                    </div>
+
+                    <div class="auth-input-group">
+
+                        <label class="auth-label">
+                            Şifre
+                        </label>
+
+                        <input type="password" id="password" class="auth-input" placeholder="••••••••" required>
+
+                    </div>
+
+                    <div style="margin-bottom:1.5rem;">
+
+                        <label style="
+                        display:flex;
+                        align-items:center;
+                        gap:.5rem;
+                        cursor:pointer;
+                    ">
+                            <input type="checkbox">
+                            Oturumumu açık tut
+                        </label>
+
+                    </div>
+
+                    <button type="submit" class="auth-btn">
+                        Giriş Yap
+                    </button>
+
+                </form>
+
+                <div class="auth-footer">
+
+                    Hesabınız yok mu?
+
+                    <a href="register.html">
+                        Hesap oluşturun.
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
